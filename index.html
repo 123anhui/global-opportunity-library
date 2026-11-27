@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="持续更新的全球交流与发展机会库">
+  <title>全球机会库</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">GLOBAL OPPORTUNITY LIBRARY</p>
+        <h1>找到你有资格申请、<br>而且还没截止的机会</h1>
+        <p class="intro">官方页面优先核验。聚合平台只负责发现线索，资格、截止、费用与资助状态一眼可见。</p>
+      </div>
+      <div class="hero-meta">
+        <span>数据截至</span>
+        <strong>2026.11.27</strong>
+        <small>北京时间</small>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats" aria-label="机会概览">
+      <div><strong id="openCount">0</strong><span>开放或即将开放</span></div>
+      <div><strong id="urgentCount">0</strong><span>未来 7 天截止</span></div>
+      <div><strong id="fundedCount">0</strong><span>含资助或奖金</span></div>
+      <div><strong id="verifyCount">0</strong><span>仍待核实</span></div>
+    </section>
+
+    <section class="controls" aria-label="筛选机会">
+      <label class="search"><span>搜索</span><input id="search" type="search" placeholder="项目、主办方、地点、标签"></label>
+      <label><span>类别</span><select id="category"><option value="">全部类别</option></select></label>
+      <label><span>资助</span><select id="funding"><option value="">不限</option><option value="funded">有资助/奖金</option><option value="fee">付费项目</option></select></label>
+      <label><span>状态</span><select id="status"><option value="">全部状态</option><option>开放</option><option>即将开放</option><option>待核实</option></select></label>
+      <label class="check"><input id="external" type="checkbox"><span>仅看校外可申请</span></label>
+      <button id="reset" type="button">清除筛选</button>
+    </section>
+
+    <div class="result-line"><span id="resultCount"></span><span>按截止时间排序</span></div>
+    <section id="cards" class="cards" aria-live="polite"></section>
+    <section id="empty" class="empty" hidden><h2>没有匹配的机会</h2><p>尝试减少筛选条件，或清除搜索词。</p></section>
+
+    <section class="source-note">
+      <div>
+        <p class="eyebrow">SOURCE COVERAGE</p>
+        <h2>来源覆盖与边界</h2>
+      </div>
+      <div class="source-grid">
+        <article><strong>公开网页</strong><p>Opportunity Desk、80,000 Hours、CERN、DAAD、高校和主办方官网。</p></article>
+        <article><strong>受限来源</strong><p>LinkedIn、Idealist 和部分 Newsletter 可能要求登录或按地区展示。</p></article>
+        <article><strong>人工补充</strong><p>公众号、邮件、海报、教授或朋友推荐可通过原聊天提交，核验后进入同一项目库。</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>每周一、周四 09:00 北京时间检查</span><span>待核实项目请回到官方页面确认后申请</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
