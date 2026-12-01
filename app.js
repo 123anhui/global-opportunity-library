@@ -46,24 +46,269 @@ const opportunities=[
 {name:'New Europe College 2027–28 人文社科访学',category:'驻留／访学',host:'New Europe College',place:'罗马尼亚布加勒斯特',audience:'国际人文社科博士后研究者可申请，包括法律和经济学',deadline:'2027-01-17',timezone:'官网未注明时区',dates:'2027–28 学年',fee:'待核实',funding:'每月 €1,000 免税津贴、住宿、往返旅费及研究差旅补助',status:'开放',external:true,tags:['人文社科','法律','经济学'],discovered:'2026-11-30',verified:'2026-11-30',url:'https://nec.ro/fellowships/apply-for-a-fellowship/'},
 {name:'IWM Jan Patočka 人文社科访学 2027–28',category:'驻留／访学',host:'Institute for Human Sciences (IWM)',place:'奥地利维也纳',audience:'人文或社科博士在读，或于2023年2月10日及以后获博士学位；研究关注欧洲相关议题',deadline:'2027-02-10 23:59',timezone:'CET',dates:'2027年9月至2028年6月间连续5个月',fee:'待核实',funding:'博士生 €2,750/月、博士后 €3,400/月，含工作日午餐；旅宿从津贴支出',status:'开放',external:true,tags:['人文社科','哲学','历史','政治'],discovered:'2026-11-30',verified:'2026-11-30',url:'https://www.iwm.at/calls/jan-patocka-fellowship'},
 {name:'OECD 滚动实习',category:'实习',host:'OECD',place:'法国巴黎为主，形式依团队',audience:'相关专业全日制本科、硕士或博士在读，实习期间须保持在读；非成员国国籍仅适用于部分岗位',deadline:'滚动招募',timezone:'不适用',dates:'1至6个月',fee:'待核实',funding:'巴黎岗位生活补贴 €1,000/月',status:'开放',external:true,tags:['人文社科','公共政策','法律','经济学'],discovered:'2026-11-28',verified:'2026-11-30',url:'https://www.oecd.org/en/about/careers/internships.html'}];
-const els={cards:document.querySelector('#cards'),empty:document.querySelector('#empty'),search:document.querySelector('#search'),category:document.querySelector('#category'),funding:document.querySelector('#funding'),status:document.querySelector('#status'),external:document.querySelector('#external'),count:document.querySelector('#resultCount')};
-const categories=[...new Set(opportunities.map(x=>x.category))];categories.forEach(x=>els.category.insertAdjacentHTML('beforeend',`<option>${x}</option>`));
+const DAY = 24 * 60 * 60 * 1000;
+const AS_OF = Date.parse('2026-12-01T00:00:00+08:00');
+const SAVED_KEY = 'global-opportunity-library-saved-v1';
+const FUNDED_RE = /奖学金|津贴|资助|奖金|付薪|工资|旅费|机票|住宿|保险|减免|报销/;
+const FULL_RE = /全额|全奖|往返.*机票|机票.*食宿|月津贴|生活津贴|工资|免费独立公寓|提供校外住宿/;
+const FEE_RE = /€|£|¥|CHF|KRW|US\$|HK\$|收费|付费|VAT|项目费金额/;
+const HUMANITIES_RE = /人文社科|哲学|公共政策|社会影响|民主|新闻|艺术|写作|文化|和平|领导力|全球治理|国际组织|非营利|公共人文|青年论坛|志愿服务|住房与城市/;
+
+const els = {
+  cards: document.querySelector('#cards'),
+  empty: document.querySelector('#empty'),
+  search: document.querySelector('#search'),
+  category: document.querySelector('#category'),
+  region: document.querySelector('#region'),
+  deadlineWindow: document.querySelector('#deadlineWindow'),
+  funding: document.querySelector('#funding'),
+  status: document.querySelector('#status'),
+  sort: document.querySelector('#sort'),
+  external: document.querySelector('#external'),
+  humanities: document.querySelector('#humanities'),
+  savedOnly: document.querySelector('#savedOnly'),
+  count: document.querySelector('#resultCount'),
+  activeFilters: document.querySelector('#activeFilters'),
+  savedCount: document.querySelector('#savedCount'),
+  toast: document.querySelector('#toast')
+};
+
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
+}[char]));
+
 function parseDeadline(record) {
   const match = record.deadline.match(/^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?$/);
   if (!match || /优先批次.*滚动/.test(record.timezone)) return Infinity;
   const zone = record.timezone;
-  const offset = /北京时间|香港时间/.test(zone) ? '+08:00' : /\bCET\b/.test(zone) ? '+01:00' : /\bKST\b|\bJST\b/.test(zone) ? '+09:00' : /\bEST\b/.test(zone) ? '-05:00' : /\bPT\b/.test(zone) ? (match[1].slice(5,7) <= '02' ? '-08:00' : '-07:00') : /\bUTC\b/.test(zone) ? '+00:00' : '-12:00';
+  const offset = /北京时间|香港时间/.test(zone) || /中国香港|上海/.test(record.place) ? '+08:00'
+    : /\bCET\b/.test(zone) ? '+01:00'
+    : /\bKST\b|\bJST\b/.test(zone) || /日本|韩国/.test(record.place) ? '+09:00'
+    : /\bEST\b/.test(zone) ? '-05:00'
+    : /\bPT\b/.test(zone) ? (match[1].slice(5, 7) <= '02' ? '-08:00' : '-07:00')
+    : /\bUTC\b/.test(zone) ? '+00:00'
+    : '-12:00';
   const boundary = /24:00/.test(zone) ? '23:59:59' : match[2] ? `${match[2]}:59` : '23:59:59';
   return Date.parse(`${match[1]}T${boundary}${offset}`);
 }
-const asOf = Date.now();
-const seven = asOf + 7 * 24 * 60 * 60 * 1000;
-const currentOpportunities = opportunities.filter(record => parseDeadline(record) >= asOf);
-els.humanities = document.querySelector('#humanities');
-document.querySelector('#openCount').textContent=currentOpportunities.filter(x=>x.status!=='待核实').length;
-document.querySelector('#urgentCount').textContent=currentOpportunities.filter(x=>parseDeadline(x)>=asOf&&parseDeadline(x)<=seven).length;
-document.querySelector('#fundedCount').textContent=currentOpportunities.filter(x=>/奖学金|津贴|资助|奖金|付薪|旅费|住宿/.test(x.funding)).length;
-document.querySelector('#verifyCount').textContent=currentOpportunities.filter(x=>x.status==='待核实').length;
-function card(x){const verify=x.status==='待核实';return `<article class="card"><div class="card-top"><span class="pill">${x.category}</span><span class="pill status ${verify?'verify':'open'}">${x.status}</span></div><h2>${x.name}</h2><p class="host">${x.host} · ${x.place}</p><div class="facts"><div class="fact"><span>谁能申请</span><strong>${x.audience}</strong></div><div class="fact"><span>费用</span><strong>${x.fee}</strong></div></div><div class="deadline"><span>截止</span><strong>${x.deadline}</strong><span>${x.timezone}</span></div><div class="funding"><strong>中国大陆学生：</strong>国籍/居住地不构成排除；仍须满足上方学段、专业、经历或提名条件</div>${x.dates?`<div class="funding"><strong>项目日期：</strong>${x.dates}</div>`:''}<div class="funding"><strong>资助：</strong>${x.funding}</div><div class="tags">${x.tags.map(t=>`<span>${t}</span>`).join('')}</div>${x.verified?`<p class="host">首次发现 ${x.discovered} · 最后核验 ${x.verified}</p>`:''}<div class="apply"><small>${x.external?'接受校外申请':'校外资格待核实'}</small><a href="${x.url}" target="_blank" rel="noopener">查看官方页面</a></div></article>`}
-function render(){const q=els.search.value.trim().toLowerCase();let rows=currentOpportunities.filter(x=>(!els.humanities.checked||/人文社科|哲学|公共政策|社会影响|民主|专业伦理|和平与领导力/.test([x.name,...x.tags].join(' ')))&&(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!els.category.value||x.category===els.category.value)&&(!els.status.value||x.status===els.status.value)&&(!els.external.checked||x.external)&&(!els.funding.value||(els.funding.value==='funded'?/奖学金|津贴|资助|奖金|付薪|旅费|住宿/.test(x.funding):/€|\$|收费|付费|VAT/.test(x.fee))));rows.sort((a,b)=>parseDeadline(a)-parseDeadline(b));els.cards.innerHTML=rows.map(card).join('');els.count.textContent=`显示 ${rows.length} / ${currentOpportunities.length} 个机会`;els.empty.hidden=rows.length>0;}
-['input','change'].forEach(ev=>document.querySelector('.controls').addEventListener(ev,render));document.querySelector('#reset').addEventListener('click',()=>{els.search.value='';els.category.value='';els.funding.value='';els.status.value='';els.external.checked=false;els.humanities.checked=false;render()});render();
+
+function regionOf(record) {
+  const text = `${record.place} ${record.tags.join(' ')}`;
+  if (/线上|全球远程|所在大学校园/.test(text)) return 'global';
+  if (/日本|韩国|香港|中国|泰国|马来西亚|新加坡|亚洲/.test(text)) return 'eastasia';
+  if (/德国|瑞士|比利时|西班牙|英国|奥地利|芬兰|法国|荷兰|欧洲|爱尔兰|丹麦|瑞典|挪威|意大利/.test(text)) return 'europe';
+  if (/美国|加拿大|华盛顿|加州|马萨诸塞|美洲/.test(text)) return 'americas';
+  return 'global';
+}
+
+function isHumanities(record) {
+  return HUMANITIES_RE.test([record.name, record.category, record.audience, ...record.tags].join(' '));
+}
+
+function sourceOf(record) {
+  const tags = record.tags.join(' ');
+  const match = tags.match(/(LinkedIn|ETW|Idealist|Eventbrite|Opportunity Desk|Workaway)/i);
+  return match ? match[1] : '官网直查';
+}
+
+function deadlineLabel(record) {
+  const deadline = parseDeadline(record);
+  if (!Number.isFinite(deadline)) {
+    if (/滚动/.test(record.deadline)) return '滚动招募';
+    return record.status === '即将开放' ? '日期待发布' : '见官方公告';
+  }
+  const days = Math.floor((deadline - AS_OF) / DAY);
+  if (days <= 0) return '今天截止';
+  if (days === 1) return '明天截止';
+  return `剩 ${days} 天`;
+}
+
+function loadSaved() {
+  try {
+    const value = JSON.parse(localStorage.getItem(SAVED_KEY) || '[]');
+    return new Set(Array.isArray(value) ? value : []);
+  } catch {
+    return new Set();
+  }
+}
+
+let saved = loadSaved();
+const categories = [...new Set(opportunities.map(item => item.category))];
+categories.forEach(category => {
+  const option = document.createElement('option');
+  option.value = category;
+  option.textContent = category;
+  els.category.append(option);
+});
+
+const currentOpportunities = opportunities.filter(record => parseDeadline(record) >= AS_OF);
+const expiredCount = opportunities.length - currentOpportunities.length;
+
+document.querySelector('#heroTotal').textContent = currentOpportunities.length;
+document.querySelector('#openCount').textContent = currentOpportunities.filter(item => item.status !== '待核实').length;
+document.querySelector('#urgentCount').textContent = currentOpportunities.filter(item => {
+  const date = parseDeadline(item);
+  return date >= AS_OF && date <= AS_OF + 7 * DAY;
+}).length;
+document.querySelector('#fundedCount').textContent = currentOpportunities.filter(item => FUNDED_RE.test(item.funding)).length;
+document.querySelector('#verifyCount').textContent = currentOpportunities.filter(item => item.status === '待核实').length;
+
+function updateSavedCount() {
+  els.savedCount.textContent = saved.size;
+}
+
+function card(record) {
+  const id = record.url;
+  const date = parseDeadline(record);
+  const days = Number.isFinite(date) ? Math.floor((date - AS_OF) / DAY) : Infinity;
+  const statusClass = record.status === '待核实' ? 'verify' : record.status === '即将开放' ? 'upcoming' : 'open';
+  const isSaved = saved.has(id);
+  const verified = record.verified
+    ? `<strong>官网已核验</strong>${escapeHtml(record.verified)} · 线索：${escapeHtml(sourceOf(record))}`
+    : `<strong>官方链接已收录</strong>线索：${escapeHtml(sourceOf(record))}`;
+  const safeUrl = /^https:\/\//.test(record.url) ? escapeHtml(record.url) : '#';
+
+  return `
+    <article class="card">
+      <div class="card-head">
+        <span class="pill">${escapeHtml(record.category)}</span>
+        <span class="pill status ${statusClass}">${escapeHtml(record.status)}</span>
+        <button class="save-button ${isSaved ? 'saved' : ''}" type="button" data-save="${escapeHtml(id)}" aria-label="${isSaved ? '取消收藏' : '收藏'} ${escapeHtml(record.name)}" title="${isSaved ? '取消收藏' : '收藏'}">${isSaved ? '★' : '☆'}</button>
+      </div>
+      <h3>${escapeHtml(record.name)}</h3>
+      <p class="host">${escapeHtml(record.host)} · ${escapeHtml(record.place)}</p>
+      <div class="deadline ${days <= 7 ? 'urgent' : ''}">
+        <span>申请截止</span>
+        <strong>${escapeHtml(record.deadline)}</strong>
+        <span>${escapeHtml(record.timezone)}</span>
+        <b class="countdown">${escapeHtml(deadlineLabel(record))}</b>
+      </div>
+      <div class="facts">
+        <div class="fact"><span>谁能申请</span><strong>${escapeHtml(record.audience)}</strong></div>
+        <div class="fact"><span>费用</span><strong>${escapeHtml(record.fee)}</strong></div>
+      </div>
+      <div class="eligibility"><strong>中国大陆路径：</strong>已审查国籍／居住地限制；仍须满足上方学段、专业、经历或提名条件。</div>
+      ${record.dates ? `<div class="fact"><span>项目日期</span><strong>${escapeHtml(record.dates)}</strong></div>` : ''}
+      <div class="funding"><strong>资助：</strong>${escapeHtml(record.funding)}</div>
+      <div class="tags">${record.tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div>
+      <div class="card-footer">
+        <div class="verified">${verified}</div>
+        <a class="official-link" href="${safeUrl}" target="_blank" rel="noopener noreferrer">官方页面 ↗</a>
+      </div>
+    </article>`;
+}
+
+function activeFilterCount() {
+  return [
+    els.search.value.trim(), els.category.value, els.region.value, els.deadlineWindow.value,
+    els.funding.value, els.status.value, els.external.checked, els.humanities.checked, els.savedOnly.checked
+  ].filter(Boolean).length;
+}
+
+function syncQuickButtons() {
+  document.querySelector('[data-quick="funded"]').classList.toggle('active', els.funding.value === 'full');
+  document.querySelector('[data-quick="humanities"]').classList.toggle('active', els.humanities.checked);
+  document.querySelector('[data-quick="eastasia"]').classList.toggle('active', els.region.value === 'eastasia');
+  document.querySelector('[data-quick="deadline30"]').classList.toggle('active', els.deadlineWindow.value === '30');
+}
+
+function render() {
+  const query = els.search.value.trim().toLowerCase();
+  let rows = currentOpportunities.filter(record => {
+    const deadline = parseDeadline(record);
+    const days = Number.isFinite(deadline) ? Math.floor((deadline - AS_OF) / DAY) : Infinity;
+    const deadlineMatches = !els.deadlineWindow.value
+      || (els.deadlineWindow.value === 'rolling' ? !Number.isFinite(deadline) : days <= Number(els.deadlineWindow.value));
+    const fundingMatches = !els.funding.value
+      || (els.funding.value === 'full' && FULL_RE.test(record.funding))
+      || (els.funding.value === 'funded' && FUNDED_RE.test(record.funding))
+      || (els.funding.value === 'fee' && FEE_RE.test(record.fee));
+
+    return (!query || Object.values(record).join(' ').toLowerCase().includes(query))
+      && (!els.category.value || record.category === els.category.value)
+      && (!els.region.value || regionOf(record) === els.region.value)
+      && deadlineMatches
+      && fundingMatches
+      && (!els.status.value || record.status === els.status.value)
+      && (!els.external.checked || record.external)
+      && (!els.humanities.checked || isHumanities(record))
+      && (!els.savedOnly.checked || saved.has(record.url));
+  });
+
+  if (els.sort.value === 'verified') {
+    rows.sort((a, b) => String(b.verified || '').localeCompare(String(a.verified || '')) || parseDeadline(a) - parseDeadline(b));
+  } else if (els.sort.value === 'funded') {
+    rows.sort((a, b) => Number(FULL_RE.test(b.funding)) - Number(FULL_RE.test(a.funding)) || parseDeadline(a) - parseDeadline(b));
+  } else {
+    rows.sort((a, b) => parseDeadline(a) - parseDeadline(b));
+  }
+
+  els.cards.innerHTML = rows.map(card).join('');
+  els.count.textContent = `显示 ${rows.length} / ${currentOpportunities.length} 个当前机会${expiredCount ? ` · 已隐藏 ${expiredCount} 个过期项目` : ''}`;
+  const filterCount = activeFilterCount();
+  els.activeFilters.textContent = filterCount ? `已启用 ${filterCount} 个条件` : '未启用筛选';
+  els.empty.hidden = rows.length > 0;
+  syncQuickButtons();
+  updateSavedCount();
+}
+
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.classList.add('show');
+  window.clearTimeout(showToast.timer);
+  showToast.timer = window.setTimeout(() => els.toast.classList.remove('show'), 1600);
+}
+
+document.querySelector('.controls').addEventListener('input', render);
+document.querySelector('.controls').addEventListener('change', render);
+document.querySelector('#reset').addEventListener('click', () => {
+  els.search.value = '';
+  els.category.value = '';
+  els.region.value = '';
+  els.deadlineWindow.value = '';
+  els.funding.value = '';
+  els.status.value = '';
+  els.sort.value = 'deadline';
+  els.external.checked = false;
+  els.humanities.checked = false;
+  els.savedOnly.checked = false;
+  render();
+});
+
+document.querySelector('.quick-filters').addEventListener('click', event => {
+  const button = event.target.closest('[data-quick]');
+  if (!button) return;
+  const key = button.dataset.quick;
+  if (key === 'funded') els.funding.value = els.funding.value === 'full' ? '' : 'full';
+  if (key === 'humanities') els.humanities.checked = !els.humanities.checked;
+  if (key === 'eastasia') els.region.value = els.region.value === 'eastasia' ? '' : 'eastasia';
+  if (key === 'deadline30') els.deadlineWindow.value = els.deadlineWindow.value === '30' ? '' : '30';
+  render();
+});
+
+els.cards.addEventListener('click', event => {
+  const button = event.target.closest('[data-save]');
+  if (!button) return;
+  const id = button.dataset.save;
+  if (saved.has(id)) {
+    saved.delete(id);
+    showToast('已取消收藏');
+  } else {
+    saved.add(id);
+    showToast('已收藏到这台设备');
+  }
+  try {
+    localStorage.setItem(SAVED_KEY, JSON.stringify([...saved]));
+  } catch {
+    showToast('浏览器未允许保存收藏');
+  }
+  render();
+});
+
+document.querySelector('#savedJump').addEventListener('click', () => {
+  els.savedOnly.checked = true;
+  document.querySelector('#explore').scrollIntoView({behavior: 'smooth'});
+  render();
+});
+
+render();

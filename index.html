@@ -3,24 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="持续更新的全球交流与发展机会库">
-  <title>全球机会库</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="面向中国大陆申请者的全球交流、实习、暑研、驻留与竞赛机会库">
+  <meta name="theme-color" content="#102a43">
+  <title>全球机会库｜核验过的国际发展机会</title>
+  <link rel="stylesheet" href="styles.css?v=20261201">
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div>
-        <p class="eyebrow">GLOBAL OPPORTUNITY LIBRARY</p>
-        <h1>找到你有资格申请、<br>而且还没截止的机会</h1>
-        <p class="intro">只保留中国大陆学生存在直接申请路径的机会。官方页面优先核验，资格、截止、费用与资助状态一眼可见。</p>
-      </div>
-      <div class="hero-meta">
-        <span>数据截至</span>
-        <strong>2026.11.30</strong>
-        <small>北京时间</small>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="返回首页">
+      <span class="brand-mark">GO</span>
+      <span>全球机会库<small>GLOBAL OPPORTUNITY LIBRARY</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <a href="#explore">找机会</a>
+      <a href="#method">核验方法</a>
+      <a href="#membership">会员预览</a>
+    </nav>
+    <button id="savedJump" class="saved-jump" type="button">收藏 <span id="savedCount">0</span></button>
+  </header>
+
+  <header class="hero" id="top">
+    <div class="hero-copy">
+      <p class="eyebrow">FOR MAINLAND CHINA APPLICANTS</p>
+      <h1>少刷信息流。<br>只看你能申请的机会。</h1>
+      <p class="intro">资格、截止、费用和资助回到主办方官网核验。发现渠道可以很多，申请入口只认官方。</p>
+      <div class="hero-actions">
+        <a class="primary-button" href="#explore">开始筛选</a>
+        <a class="text-link" href="#method">我们怎么核验 →</a>
       </div>
     </div>
+    <aside class="hero-panel" aria-label="数据说明">
+      <span class="live-dot">持续维护</span>
+      <strong id="heroTotal">0</strong>
+      <p>个当前可申请或即将开放的机会</p>
+      <dl>
+        <div><dt>数据截至</dt><dd>2026.12.01</dd></div>
+        <div><dt>更新节奏</dt><dd>周一、周四</dd></div>
+      </dl>
+    </aside>
   </header>
 
   <main>
@@ -31,34 +51,88 @@
       <div><strong id="verifyCount">0</strong><span>仍待核实</span></div>
     </section>
 
-    <section class="controls" aria-label="筛选机会">
-      <label class="search"><span>搜索</span><input id="search" type="search" placeholder="项目、主办方、地点、标签"></label>
-      <label><span>类别</span><select id="category"><option value="">全部类别</option></select></label>
-      <label><span>资助</span><select id="funding"><option value="">不限</option><option value="funded">有资助/奖金</option><option value="fee">付费项目</option></select></label>
-      <label><span>状态</span><select id="status"><option value="">全部状态</option><option>开放</option><option>即将开放</option><option>待核实</option></select></label>
-      <label class="check"><input id="external" type="checkbox"><span>仅看校外可申请</span></label>
-      <label class="check"><input id="humanities" type="checkbox"><span>仅看人文社科</span></label>
-      <button id="reset" type="button">清除筛选</button>
+    <section id="explore" class="explore-section">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">EXPLORE</p><h2>机会库</h2></div>
+        <p>先用快捷条件缩小范围，再检查每张卡片的硬性资格。</p>
+      </div>
+
+      <div class="quick-filters" aria-label="快捷筛选">
+        <button type="button" data-quick="funded">全额或重点资助</button>
+        <button type="button" data-quick="humanities">人文社科友好</button>
+        <button type="button" data-quick="eastasia">日韩港与亚洲</button>
+        <button type="button" data-quick="deadline30">30 天内截止</button>
+      </div>
+
+      <div class="explorer-layout">
+        <aside class="filter-panel">
+          <div class="filter-title"><strong>筛选条件</strong><button id="reset" type="button">全部清除</button></div>
+          <div class="controls" aria-label="筛选机会">
+            <label class="search"><span>搜索</span><input id="search" type="search" placeholder="项目、主办方、地点、标签"></label>
+            <label><span>类别</span><select id="category"><option value="">全部类别</option></select></label>
+            <label><span>地区</span><select id="region"><option value="">全部地区</option><option value="eastasia">日韩港与亚洲</option><option value="europe">欧洲</option><option value="americas">美洲</option><option value="global">全球／线上</option></select></label>
+            <label><span>截止窗口</span><select id="deadlineWindow"><option value="">不限</option><option value="7">7 天内</option><option value="30">30 天内</option><option value="90">90 天内</option><option value="rolling">滚动／日期待发布</option></select></label>
+            <label><span>资助与费用</span><select id="funding"><option value="">不限</option><option value="full">全额或重点资助</option><option value="funded">任何资助／奖金</option><option value="fee">付费项目</option></select></label>
+            <label><span>状态</span><select id="status"><option value="">全部状态</option><option>开放</option><option>即将开放</option><option>待核实</option></select></label>
+            <label><span>排序</span><select id="sort"><option value="deadline">截止最近</option><option value="verified">最近核验</option><option value="funded">资助优先</option></select></label>
+            <label class="check"><input id="external" type="checkbox"><span>校外可申请</span></label>
+            <label class="check"><input id="humanities" type="checkbox"><span>人文社科友好</span></label>
+            <label class="check"><input id="savedOnly" type="checkbox"><span>只看我的收藏</span></label>
+          </div>
+        </aside>
+
+        <div class="results-panel">
+          <div class="result-line"><span id="resultCount"></span><span id="activeFilters"></span></div>
+          <section id="cards" class="cards" aria-live="polite"></section>
+          <section id="empty" class="empty" hidden><h2>没有匹配的机会</h2><p>减少筛选条件，或清除搜索词再试。</p></section>
+        </div>
+      </div>
     </section>
 
-    <div class="result-line"><span id="resultCount"></span><span>按截止时间排序</span></div>
-    <section id="cards" class="cards" aria-live="polite"></section>
-    <section id="empty" class="empty" hidden><h2>没有匹配的机会</h2><p>尝试减少筛选条件，或清除搜索词。</p></section>
-
-    <section class="source-note">
-      <div>
-        <p class="eyebrow">SOURCE COVERAGE</p>
-        <h2>来源覆盖与边界</h2>
+    <section id="method" class="method-section">
+      <div class="section-heading inverse">
+        <div><p class="eyebrow">TRUST THE PROCESS</p><h2>线索很多，标准只有一个</h2></div>
+        <p>第三方平台负责发现，主办方官网负责定论。</p>
       </div>
-      <div class="source-grid">
-        <article><strong>官方核验来源</strong><p>高校招生与奖学金页、Erasmus Mundus 项目联盟、研究机构、国际组织及主办方官网；项目卡片只提供官方申请入口。</p></article>
-        <article><strong>第三方发现线索</strong><p>ETW、Opportunity Desk、80,000 Hours、Eventbrite、Idealist、LinkedIn 与 Workaway 仅用于发现；每条资格、截止和资助须回到发布方官网核验。</p></article>
-        <article><strong>中国大陆资格口径</strong><p>国籍或大陆居住地不得构成排除；仍须满足卡片列出的学段、年龄、专业、经历、在读状态或合作院校提名条件。</p></article>
+      <div class="method-steps">
+        <article><span>01</span><h3>发现线索</h3><p>LinkedIn、ETW、Idealist、Opportunity Desk、Eventbrite、Workaway 等。</p></article>
+        <article><span>02</span><h3>回到官网</h3><p>核验申请资格、截止时区、项目日期、费用、资助和官方入口。</p></article>
+        <article><span>03</span><h3>检查中国资格</h3><p>排除国籍、居住地或地区限制；提名制、专业与经历门槛单独标注。</p></article>
+        <article><span>04</span><h3>持续复核</h3><p>每周一、周四增量检查；延期、重开或资助变化更新原记录。</p></article>
+      </div>
+      <div class="source-bands">
+        <p><strong>官方核验：</strong>高校、研究机构、国际组织、基金会及项目主办方网站</p>
+        <p><strong>发现来源：</strong>公开帖子和机会平台只作为线索，不替代官方公告</p>
+      </div>
+    </section>
+
+    <section id="membership" class="membership-section">
+      <div class="membership-copy">
+        <span class="free-badge">当前全部免费</span>
+        <p class="eyebrow dark">MEMBERSHIP PREVIEW</p>
+        <h2>未来收费，卖的是省时间，<br>不是把资格信息藏起来。</h2>
+        <p>付费功能尚未启用。现在不收款、不采集付款信息，也不影响你查看任何机会和官方链接。</p>
+      </div>
+      <div class="plans">
+        <article class="plan">
+          <span>FREE</span><h3>公开机会库</h3><strong>¥0</strong>
+          <ul><li>全部已核验项目</li><li>资格、截止、资助与官方入口</li><li>基础筛选与本机收藏</li></ul>
+          <a href="#explore">继续免费使用</a>
+        </article>
+        <article class="plan future">
+          <span>FUTURE PRO</span><h3>个人机会雷达</h3><strong>价格待定</strong>
+          <ul><li>按背景生成匹配清单</li><li>14／7／3 天截止提醒</li><li>申请看板与日历导出</li></ul>
+          <button type="button" disabled>尚未开放</button>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer><span>每周一、周四 09:00 北京时间检查</span><span>待核实项目请回到官方页面确认后申请</span></footer>
-  <script src="app.js?v=20261130"></script>
+  <footer>
+    <div><strong>全球机会库</strong><span>为中国大陆申请者减少无效搜索。</span></div>
+    <div><span>周一、周四 09:00 北京时间检查</span><span>申请前仍请再次阅读主办方最新公告</span></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js?v=20261201"></script>
 </body>
 </html>
