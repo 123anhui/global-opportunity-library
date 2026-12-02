@@ -45,9 +45,17 @@ const opportunities=[
 {name:'University of Tokyo ESEP-G 2027',category:'暑研／寒研',host:'The University of Tokyo School of Engineering',place:'日本东京',audience:'中国大陆合作院校的工科本科生可申请；项目开始前完成至少2年本科，结束后仍须在本校在读至少一学期；可能需校内提名',deadline:'2027-01-15 14:00',timezone:'北京时间（原截止 15:00 JST）',dates:'2027-06-21 至 2027-07-30',fee:'无申请费；个人餐饮与部分生活支出自理',funding:'提供校外住宿及 ¥100,000 津贴',status:'开放',external:true,tags:['日本','暑研','住宿支持','津贴','合作院校'],discovered:'2026-11-29',verified:'2026-11-29',url:'https://dia.t.u-tokyo.ac.jp/esep-g/'},
 {name:'New Europe College 2027–28 人文社科访学',category:'驻留／访学',host:'New Europe College',place:'罗马尼亚布加勒斯特',audience:'国际人文社科博士后研究者可申请，包括法律和经济学',deadline:'2027-01-17',timezone:'官网未注明时区',dates:'2027–28 学年',fee:'待核实',funding:'每月 €1,000 免税津贴、住宿、往返旅费及研究差旅补助',status:'开放',external:true,tags:['人文社科','法律','经济学'],discovered:'2026-11-30',verified:'2026-11-30',url:'https://nec.ro/fellowships/apply-for-a-fellowship/'},
 {name:'IWM Jan Patočka 人文社科访学 2027–28',category:'驻留／访学',host:'Institute for Human Sciences (IWM)',place:'奥地利维也纳',audience:'人文或社科博士在读，或于2023年2月10日及以后获博士学位；研究关注欧洲相关议题',deadline:'2027-02-10 23:59',timezone:'CET',dates:'2027年9月至2028年6月间连续5个月',fee:'待核实',funding:'博士生 €2,750/月、博士后 €3,400/月，含工作日午餐；旅宿从津贴支出',status:'开放',external:true,tags:['人文社科','哲学','历史','政治'],discovered:'2026-11-30',verified:'2026-11-30',url:'https://www.iwm.at/calls/jan-patocka-fellowship'},
-{name:'OECD 滚动实习',category:'实习',host:'OECD',place:'法国巴黎为主，形式依团队',audience:'相关专业全日制本科、硕士或博士在读，实习期间须保持在读；非成员国国籍仅适用于部分岗位',deadline:'滚动招募',timezone:'不适用',dates:'1至6个月',fee:'待核实',funding:'巴黎岗位生活补贴 €1,000/月',status:'开放',external:true,tags:['人文社科','公共政策','法律','经济学'],discovered:'2026-11-28',verified:'2026-11-30',url:'https://www.oecd.org/en/about/careers/internships.html'}];
+{name:'OECD 滚动实习',category:'实习',host:'OECD',place:'法国巴黎为主，形式依团队',audience:'相关专业全日制本科、硕士或博士在读，实习期间须保持在读；非成员国国籍仅适用于部分岗位',deadline:'滚动招募',timezone:'不适用',dates:'1至6个月',fee:'待核实',funding:'巴黎岗位生活补贴 €1,000/月',status:'开放',external:true,tags:['人文社科','公共政策','法律','经济学'],discovered:'2026-11-28',verified:'2026-11-30',url:'https://www.oecd.org/en/about/careers/internships.html'},
+{name:'Kyoto Inspiration 2027',category:'驻留／访学',host:'Kyoto Seika University',place:'日本京都',audience:'居住在日本以外的全球大学生及近期毕业生；专业不限，合作院校学生优先；中国大陆申请者可直接申请',deadline:'2027-01-31',timezone:'官网申请期 2027-01-11 至 2027-01-31；具体截止时刻未注明',dates:'2027-05-31 至 2027-06-11',fee:'项目费待公布；将包含住宿、参访、工作坊、讲座及部分集体餐食，不含机票、机场交通、保险及日常餐食',funding:'暂无奖学金公告；校内宿舍包含在项目费内',status:'即将开放',external:true,tags:['日本','人文社科','文化遗产','短期交流','近期毕业生可申请'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://sjocw.kyoto-seika.ac.jp/eng/globalengagement/kyotoinspiration/index.html'},
+{name:'Seoul National University International Summer Program 2027',category:'驻留／访学',host:'Seoul National University',place:'韩国首尔',audience:'全球申请者；申请时为境外高校本科或研究生，官网FAQ明确当年春季毕业者仍可申请；中国大陆应届毕业生适用',deadline:'2027-05-07',timezone:'韩国时间 KST；早鸟减免截止 2027-04-04',dates:'2027-06-23 至 2027-07-23',fee:'申请费、课程费和住宿费以选课及住宿方案为准',funding:'4月4日前完成报名及缴费可减20%学费；境外韩国／东亚研究专业学生亦可获20%学费减免，不叠加',status:'即将开放',external:true,tags:['韩国','暑校','东亚研究','部分资助','应届毕业生可申请','国际交流'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://summer.snu.ac.kr/'},
+{name:'AKS Summer Program 2027',category:'驻留／访学',host:'Academy of Korean Studies',place:'韩国城南',audience:'海外高校本科二年级及以上、主修／辅修韩国学或修过韩国相关课程的非韩国籍学生；全程韩语；2027年暑期已毕业者资格须向主办方书面确认',deadline:'2027-01（具体日期待发布）',timezone:'官网称每年1月发布招募，3月公布结果',dates:'通常7月或8月，3周',fee:'免项目费与住宿费；机票和保险自理',funding:'全额覆盖项目及住宿费用，不含国际机票与保险',status:'即将开放',external:true,tags:['韩国','韩国研究','历史','文化遗产','住宿支持','资格待确认'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://www.aks.ac.kr/ikorea/com/cmm/EgovContentView.do?lang=eng&menuNo=2010130000'},
+{name:'Korea University International Summer Campus 2027',category:'驻留／访学',host:'Korea University',place:'韩国首尔',audience:'全球高校在读生可申请；已经或即将毕业者须在申请前联系项目办公室确认资格；非合作院校可自费申请',deadline:'2027-05-14 23:59',timezone:'韩国时间 KST；2027-02-01 开放申请',dates:'4周：2027-06-26 至 2027-07-23；6周：至 2027-08-05',fee:'付费项目；申请费、学费和住宿费按选课方案计算',funding:'主要为早鸟、合作院校及特定身份优惠；无面向所有国际学生的全额奖学金',status:'即将开放',external:true,tags:['韩国','暑校','人文社科','付费','毕业生资格需确认','国际交流'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://summer.korea.ac.kr/kuic/apply/main-summer27'},
+{name:'Gachon International Summer School 2027',category:'驻留／访学',host:'Gachon University',place:'韩国城南／首尔都市圈',audience:'面向国际学生；具体学籍、毕业时间及中国大陆申请材料以2027申请指南为准',deadline:'2027-04-23（预计）',timezone:'官网公布的2027计划日期；具体时刻待申请指南',dates:'第一期 2027-06-21 至 2027-07-16；第二期 2027-08-02 至 2027-08-13',fee:'2027项目费、住宿费及退款规则待公布',funding:'奖学金或费用减免待2027申请指南确认',status:'待核实',external:true,tags:['韩国','韩国历史','文化交流','暑校','信息待发布'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://www.gachon.ac.kr/intl/11814/subview.do'},
+{name:'Meiji SPSE Summer Program 2027',category:'驻留／访学',host:'Meiji University School of Political Science and Economics',place:'日本东京',audience:'仅限明治大学政治经济学部合作院校／院系在读生，由所在高校协调申请；须达到英语要求并全程参加',deadline:'待合作院校通知',timezone:'2027项目日期已公布，申请安排由合作院校转发',dates:'2027-06-28 至 2027-07-09',fee:'项目费及住宿费以2027正式指南和校际协议为准',funding:'是否减免项目费取决于校际协议；国际旅费通常自理',status:'即将开放',external:false,tags:['日本','政治经济','社会历史','短期交流','高校提名'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://www.meiji.ac.jp/cip/english/undergraduate/economics/SPSE_summerprogram.html'},
+{name:'Study at Tamagawa 2027 Summer',category:'驻留／访学',host:'Tamagawa University',place:'日本东京／町田',audience:'仅限玉川大学合作院校18岁以上在读生；英语可完成课程；中国大陆学生须确认所在高校合作关系',deadline:'2027-04-21',timezone:'日本时间 JST；2027-02-01 开放申请',dates:'2027-07-30 至 2027-08-13',fee:'JPY174,000，含课程、校外学习及一日参访；不含机票、住宿、餐食、日常交通与保险',funding:'主办方未公布奖学金；可自行安排住宿',status:'即将开放',external:false,tags:['日本','日本社会','文化交流','付费','合作院校'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://www.tamagawa.ac.jp/international/program/sat2027summer/'},
+{name:'JENESYS 日中青年交流 2027',category:'会议／竞赛',host:'Ministry of Foreign Affairs of Japan',place:'日本／中国',audience:'面向亚太地区学生与青年，中国大陆属于覆盖地区；各批次通常由执行机构、学校或合作单位推荐，不接受统一个人直申',deadline:'2027轮待发布',timezone:'以具体日中青年交流批次通知为准',dates:'2027年度具体批次待发布',fee:'通常无项目费；个人护照等支出以批次通知为准',funding:'往届由项目承担主要国际交流、在日交通、住宿与集体活动费用；2027资助范围待正式通知',status:'即将开放',external:false,tags:['日本','中日交流','青年','政府项目','机构推荐','重点监控'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://www.mofa.go.jp/p_pd/ep/page22e_000703.html'}];
 const DAY = 24 * 60 * 60 * 1000;
-const AS_OF = Date.parse('2026-12-01T00:00:00+08:00');
+const AS_OF = Date.parse('2026-12-02T00:00:00+08:00');
 const SAVED_KEY = 'global-opportunity-library-saved-v1';
 const FUNDED_RE = /奖学金|津贴|资助|奖金|付薪|工资|旅费|机票|住宿|保险|减免|报销/;
 const FULL_RE = /全额|全奖|往返.*机票|机票.*食宿|月津贴|生活津贴|工资|免费独立公寓|提供校外住宿/;
@@ -93,13 +101,27 @@ function parseDeadline(record) {
 }
 
 function regionOf(record) {
-  const text = `${record.place} ${record.tags.join(' ')}`;
-  if (/线上|全球远程|所在大学校园/.test(text)) return 'global';
-  if (/日本|韩国|香港|中国|泰国|马来西亚|新加坡|亚洲/.test(text)) return 'eastasia';
-  if (/德国|瑞士|比利时|西班牙|英国|奥地利|芬兰|法国|荷兰|欧洲|爱尔兰|丹麦|瑞典|挪威|意大利/.test(text)) return 'europe';
-  if (/美国|加拿大|华盛顿|加州|马萨诸塞|美洲/.test(text)) return 'americas';
-  return 'global';
+  const place = record.place;
+  if (/线上|全球远程|所在大学校园/.test(place)) return 'global';
+  if (/日本|韩国/.test(place)) return 'japan-korea';
+  if (/香港|中国|上海/.test(place)) return 'greater-china';
+  if (/泰国|马来西亚|新加坡|亚洲/.test(place)) return 'asia';
+  if (/德国|瑞士|比利时|西班牙|英国|奥地利|芬兰|法国|荷兰|欧洲|爱尔兰|丹麦|瑞典|挪威|意大利|罗马尼亚|波兰/.test(place)) return 'europe';
+  if (/美国|加拿大|华盛顿|加州|马萨诸塞|美洲/.test(place)) return 'americas';
+  if (/全球/.test(place)) return 'global';
+  return 'other';
 }
+
+const REGION_ORDER = ['japan-korea', 'greater-china', 'asia', 'europe', 'americas', 'global', 'other'];
+const REGION_LABELS = {
+  'japan-korea': '日本与韩国',
+  'greater-china': '中国大陆与香港',
+  asia: '亚洲其他地区',
+  europe: '欧洲',
+  americas: '美洲',
+  global: '全球与线上',
+  other: '其他地区'
+};
 
 function isHumanities(record) {
   return HUMANITIES_RE.test([record.name, record.category, record.audience, ...record.tags].join(' '));
@@ -208,7 +230,7 @@ function activeFilterCount() {
 function syncQuickButtons() {
   document.querySelector('[data-quick="funded"]').classList.toggle('active', els.funding.value === 'full');
   document.querySelector('[data-quick="humanities"]').classList.toggle('active', els.humanities.checked);
-  document.querySelector('[data-quick="eastasia"]').classList.toggle('active', els.region.value === 'eastasia');
+  document.querySelector('[data-quick="eastasia"]').classList.toggle('active', els.region.value === 'japan-korea');
   document.querySelector('[data-quick="deadline30"]').classList.toggle('active', els.deadlineWindow.value === '30');
 }
 
@@ -243,7 +265,14 @@ function render() {
     rows.sort((a, b) => parseDeadline(a) - parseDeadline(b));
   }
 
-  els.cards.innerHTML = rows.map(card).join('');
+  els.cards.innerHTML = REGION_ORDER.map(region => {
+    const regionRows = rows.filter(record => regionOf(record) === region);
+    if (!regionRows.length) return '';
+    return `<section class="region-group" data-region="${region}">
+      <header class="region-heading"><h3>${REGION_LABELS[region]}</h3><span>${regionRows.length} 个机会</span></header>
+      <div class="region-grid">${regionRows.map(card).join('')}</div>
+    </section>`;
+  }).join('');
   els.count.textContent = `显示 ${rows.length} / ${currentOpportunities.length} 个当前机会${expiredCount ? ` · 已隐藏 ${expiredCount} 个过期项目` : ''}`;
   const filterCount = activeFilterCount();
   els.activeFilters.textContent = filterCount ? `已启用 ${filterCount} 个条件` : '未启用筛选';
@@ -281,7 +310,7 @@ document.querySelector('.quick-filters').addEventListener('click', event => {
   const key = button.dataset.quick;
   if (key === 'funded') els.funding.value = els.funding.value === 'full' ? '' : 'full';
   if (key === 'humanities') els.humanities.checked = !els.humanities.checked;
-  if (key === 'eastasia') els.region.value = els.region.value === 'eastasia' ? '' : 'eastasia';
+  if (key === 'eastasia') els.region.value = els.region.value === 'japan-korea' ? '' : 'japan-korea';
   if (key === 'deadline30') els.deadlineWindow.value = els.deadlineWindow.value === '30' ? '' : '30';
   render();
 });
