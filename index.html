@@ -6,7 +6,7 @@
   <meta name="description" content="面向中国大陆申请者的全球交流、实习、暑研、驻留与竞赛机会库">
   <meta name="theme-color" content="#102a43">
   <title>全球机会库｜核验过的国际发展机会</title>
-  <link rel="stylesheet" href="styles.css?v=20261204">
+  <link rel="stylesheet" href="styles.css?v=20261204un">
 </head>
 <body>
   <header class="topbar">
@@ -15,6 +15,7 @@
       <span>全球机会库<small>GLOBAL OPPORTUNITY LIBRARY</small></span>
     </a>
     <nav aria-label="主导航">
+      <a href="#un-internships">联合国实习</a>
       <a href="#explore">找机会</a>
       <a href="#method">核验方法</a>
       <a href="#membership">会员预览</a>
@@ -52,13 +53,27 @@
     </section>
 
     <section class="update-log" aria-labelledby="update-title">
-      <div><p class="eyebrow dark">LATEST UPDATE</p><h2 id="update-title">12月4日增量检查</h2></div>
+      <div><p class="eyebrow dark">LATEST UPDATE</p><h2 id="update-title">12月4日联合国专项更新</h2></div>
       <ul>
-        <li><strong>新增 3 条：</strong>南山大学日本语言文化暑校、中央大学韩国文化暑校、东京大学 UTSIP 暑研。</li>
+        <li><strong>新增 9 条：</strong>3 条日韩项目及 6 条当前开放的联合国实习／候选人才库。</li>
         <li><strong>未来 7 天：</strong>ICANN89（12月6日）、Hurford 与 #IAmRemarkable（12月7日）、Opportunity Desk Impact Challenge（12月10日）。</li>
         <li><strong>状态变化：</strong>12月3日及以前截止项目已从当前列表自动隐藏，历史记录仍保留在数据中。</li>
         <li><strong>读取情况：</strong>主办方官网正常；LinkedIn 登录会话本轮不可调用，已检查可公开读取的帖子。</li>
       </ul>
+    </section>
+
+    <section id="un-internships" class="un-section" aria-labelledby="un-title">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">UNITED NATIONS</p><h2 id="un-title">联合国实习专区</h2></div>
+        <p>只收官方入口，并把“岗位资助”和“可另申 CSC”分开写清楚。</p>
+      </div>
+      <div class="un-portals">
+        <article><span>主要入口</span><h3>UN Careers / Inspira</h3><p>联合国秘书处、OHCHR、UNOG 等岗位。浏览可直接使用 Careers，正式提交需 Inspira 账户。</p><a href="https://careers.un.org/" target="_blank" rel="noopener noreferrer">打开官方职位库</a></article>
+        <article><span>发展系统</span><h3>UNDP Careers</h3><p>按 Intern 搜索。部分岗位有月津贴，但地点、语言和居留资格限制须逐条检查。</p><a href="https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs?keyword=intern" target="_blank" rel="noopener noreferrer">查看 UNDP 实习</a></article>
+        <article><span>难民署</span><h3>UNHCR Careers</h3><p>本轮未核验到适合中国大陆申请者且仍开放的具体实习；保留官方入口继续监控。</p><a href="https://www.unhcr.org/get-involved/work-us/careers-unhcr/how-apply" target="_blank" rel="noopener noreferrer">查看 UNHCR 申请说明</a></article>
+      </div>
+      <div class="csc-note"><strong>CSC 资助提醒</strong><p>联合国录取不等于自动获得 CSC。须另行符合当年“国际组织实习项目”等通知并获批；资助项目、期限和标准以国家留学基金委当年公告为准，不应预设“全部费用都覆盖”。</p></div>
+      <button id="showUN" class="primary-button" type="button">只看当前联合国机会</button>
     </section>
 
     <section id="explore" class="explore-section">
@@ -68,6 +83,7 @@
       </div>
 
       <div class="quick-filters" aria-label="快捷筛选">
+        <button type="button" data-quick="un">联合国实习</button>
         <button type="button" data-quick="funded">全额或重点资助</button>
         <button type="button" data-quick="humanities">人文社科友好</button>
         <button type="button" data-quick="eastasia">日本与韩国</button>
@@ -87,6 +103,7 @@
             <label><span>排序</span><select id="sort"><option value="deadline">截止最近</option><option value="verified">最近核验</option><option value="funded">资助优先</option></select></label>
             <label class="check"><input id="external" type="checkbox"><span>校外可申请</span></label>
             <label class="check"><input id="humanities" type="checkbox"><span>人文社科友好</span></label>
+            <label class="check"><input id="unOnly" type="checkbox"><span>只看联合国相关</span></label>
             <label class="check"><input id="savedOnly" type="checkbox"><span>只看我的收藏</span></label>
           </div>
         </aside>
@@ -143,6 +160,6 @@
     <div><span>周一、周四 09:00 北京时间检查</span><span>申请前仍请再次阅读主办方最新公告</span></div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="app.js?v=20261204"></script>
+  <script src="app.js?v=20261204un"></script>
 </body>
 </html>

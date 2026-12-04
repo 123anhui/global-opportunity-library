@@ -56,7 +56,13 @@ const opportunities=[
 {name:'JENESYS 日中青年交流 2027',category:'会议／竞赛',host:'Ministry of Foreign Affairs of Japan',place:'日本／中国',audience:'面向亚太地区学生与青年，中国大陆属于覆盖地区；各批次通常由执行机构、学校或合作单位推荐，不接受统一个人直申',deadline:'2027轮待发布',timezone:'以具体日中青年交流批次通知为准',dates:'2027年度具体批次待发布',fee:'通常无项目费；个人护照等支出以批次通知为准',funding:'往届由项目承担主要国际交流、在日交通、住宿与集体活动费用；2027资助范围待正式通知',status:'即将开放',external:false,tags:['日本','中日交流','青年','政府项目','机构推荐','重点监控'],discovered:'2026-12-02',verified:'2026-12-02',url:'https://www.mofa.go.jp/p_pd/ep/page22e_000703.html'},
 {name:'Nanzan CJS Summer Japanese Program 2027',category:'驻留／访学',host:'Nanzan University Center for Japanese Studies',place:'日本名古屋',audience:'全球自费申请者；完成12年正规教育、最近学习阶段GPA通常不低于3.0/4.0，并具备足够日语或英语能力；不要求合作院校提名',deadline:'2027-02-14 23:59',timezone:'日本时间 JST；2027-02-01 开放申请',dates:'2027-05-28/29 抵达，2027-06-01 至 2027-07-30',fee:'最低约 JPY437,390，含学费、住宿、注册费及意外保险；机票、教材、餐食和个人支出另计',funding:'短期自费项目；南山校级奖学金仅适用于正规学位生，不适用于本暑校',status:'即将开放',external:true,tags:['日本','日本研究','历史文化','语言学习','付费','校外可申请'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://www.nanzan-u.ac.jp/English/academics/cjs/summer.html'},
 {name:'Chung-Ang University International Summer Program 2027',category:'驻留／访学',host:'Chung-Ang University',place:'韩国首尔',audience:'全球高校在读生，可由合作院校提名或直接申请；须提交在读证明，英语授课但无需提交标准化英语成绩；毕业时点接近项目者应先书面确认',deadline:'2027-05-31',timezone:'第一期申请及缴费截止；第二期截止 2027-06-30，具体时刻未注明',dates:'第一期 2027-06-24 至 2027-07-20；第二期 2027-08-03 至 2027-08-20',fee:'非合作院校：第一期 US$3,400＋住宿 US$350，第二期 US$3,000＋住宿 US$250，另收 US$60申请费；合作院校价格较低',funding:'未公布面向所有国际学生的奖学金；费用已含文化活动、项目期保险及迎送活动',status:'即将开放',external:true,tags:['韩国','韩国文化','暑校','付费','可直接申请','毕业资格需确认'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://oia.cau.ac.kr/cauoia/short/schedule-isp.do'},
-{name:'UTSIP Kashiwa 2027',category:'暑研／寒研',host:'The University of Tokyo Graduate School of Frontier Sciences',place:'日本东京／柏',audience:'日本以外高校本科在读生；面向生物、化学、环境、信息、国际协力、可持续发展等方向，须全程参加；项目期间是否必须保持学籍以2027申请指南为准',deadline:'2027-01-13 17:00',timezone:'日本时间 JST（北京时间16:00）',dates:'2027-06-21 至 2027-08-06，共47天',fee:'项目参与费以录取后通知为准；个人餐食、保险及部分生活费用自理',funding:'竞争性奖学金及指定住宿；具体金额与覆盖范围以2027录取及资助通知为准',status:'开放',external:true,tags:['日本','暑研','本科生','奖学金','住宿支持','可持续发展'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://www.k.u-tokyo.ac.jp/en/information/category/news/0031103.html'}];
+{name:'UTSIP Kashiwa 2027',category:'暑研／寒研',host:'The University of Tokyo Graduate School of Frontier Sciences',place:'日本东京／柏',audience:'日本以外高校本科在读生；面向生物、化学、环境、信息、国际协力、可持续发展等方向，须全程参加；项目期间是否必须保持学籍以2027申请指南为准',deadline:'2027-01-13 17:00',timezone:'日本时间 JST（北京时间16:00）',dates:'2027-06-21 至 2027-08-06，共47天',fee:'项目参与费以录取后通知为准；个人餐食、保险及部分生活费用自理',funding:'竞争性奖学金及指定住宿；具体金额与覆盖范围以2027录取及资助通知为准',status:'开放',external:true,tags:['日本','暑研','本科生','奖学金','住宿支持','可持续发展'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://www.k.u-tokyo.ac.jp/en/information/category/news/0031103.html'},
+{name:'UNOG HR / People Analytics & Insights 实习',category:'实习',host:'United Nations Office at Geneva',place:'线上／瑞士日内瓦',audience:'中国大陆申请者可申请；须满足联合国实习学籍条件，数据分析、人力资源或相关能力以岗位说明为准',deadline:'2026-12-12',timezone:'官网未注明具体时区，建议至少提前24小时提交',fee:'无申请费；远程参与所需设备与网络自理',funding:'联合国秘书处实习无薪；可按自身资格另行申请 CSC，是否获批及覆盖范围不保证',status:'开放',external:true,tags:['联合国','UNOG','远程','人文社科','数据分析','中国大陆可申请'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://careers.un.org/jobSearchDescription/288510'},
+{name:'OHCHR Special Procedures 人权事务实习人才库',category:'实习',host:'Office of the High Commissioner for Human Rights',place:'瑞士日内瓦',audience:'中国大陆申请者可申请；通常面向本科最后一年、在读研究生或毕业一年内申请者，法学、人权、政治学等背景匹配；具体以岗位页为准',deadline:'2026-12-30',timezone:'官网未注明具体时区，建议至少提前24小时提交',fee:'无申请费；签证、旅费、住宿及保险自理',funding:'联合国秘书处实习无薪；可另行申请 CSC，但录取不等于自动获得资助',status:'开放',external:true,tags:['联合国','OHCHR','人权','法学','人文社科','候选人才库','中国大陆可申请'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://careers.un.org/jobSearchDescription/271235'},
+{name:'OHCHR Human Rights Intern 人才库',category:'实习',host:'Office of the High Commissioner for Human Rights',place:'线上／瑞士日内瓦',audience:'中国大陆申请者可申请；本科最后一年、在读研究生或毕业一年内通常符合基础学籍条件，法学、历史、政治与人权方向可重点查看',deadline:'2027-01-01',timezone:'官网未注明具体时区，建议至少提前24小时提交',fee:'无申请费；线下参与的签证、旅费、住宿及保险自理',funding:'联合国秘书处实习无薪；岗位允许全职或兼职、远程或线下，CSC 须另行申请',status:'开放',external:true,tags:['联合国','OHCHR','人权','法学','历史','远程可选','候选人才库','中国大陆可申请'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://careers.un.org/jobSearchDescription/280477'},
+{name:'JIU Research and Analysis Intern 人才库',category:'实习',host:'United Nations Joint Inspection Unit',place:'瑞士日内瓦',audience:'中国大陆申请者可申请；适合研究、政策分析、国际组织与公共管理方向，须满足联合国实习学籍条件',deadline:'2027-01-22',timezone:'官网未注明具体时区，建议至少提前24小时提交',fee:'无申请费；签证、旅费、住宿及保险自理',funding:'联合国秘书处实习无薪；可按个人条件另行申报 CSC，结果不保证',status:'开放',external:true,tags:['联合国','JIU','研究分析','公共政策','人文社科','候选人才库','中国大陆可申请'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://careers.un.org/jobSearchDescription/281536'},
+{name:'UNDP Seoul Governance and Gender Intern（2名）',category:'实习',host:'UNDP Seoul Policy Centre',place:'韩国首尔',audience:'全球本科最后一年、在读研究生或毕业一年内申请者；社会科学、国际关系、政治、人权、性别、公共管理、新闻或传播相关；英语和韩语均须熟练；须具备在韩国合法居留及实习资格',deadline:'2026-12-31 16:59',timezone:'申请系统显示16:59但未明确时区，建议至少提前24小时提交',dates:'2027-02-15 至 2027-08-14，全职6个月',fee:'无申请费；签证、机票、住宿、保险及其他生活成本自理',funding:'按 UNDP 政策发月津贴；2026参考额 KRW 1,169,728/月，2027金额可能调整',status:'开放',external:true,tags:['联合国','UNDP','韩国','治理','性别研究','人文社科','韩语要求','月津贴'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38292'},
+{name:'UNDP Seoul Green Transition Intern（2名）',category:'实习',host:'UNDP Seoul Policy Centre',place:'韩国首尔',audience:'全球本科最后一年、在读研究生或毕业一年内申请者；环境、国际研究、公共政策等方向；英语必需、韩语为重要加分项；须具备在韩国合法居留及实习资格',deadline:'2026-12-31 16:59',timezone:'申请系统显示16:59但未明确时区，建议至少提前24小时提交',dates:'2027-02-15 至 2027-08-14，全职6个月',fee:'无申请费；签证、机票、住宿、保险及其他生活成本自理',funding:'按 UNDP 政策发月津贴；2026参考额 KRW 1,169,728/月，2027金额可能调整',status:'开放',external:true,tags:['联合国','UNDP','韩国','绿色转型','公共政策','英语','月津贴'],discovered:'2026-12-04',verified:'2026-12-04',url:'https://estm.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/38293'}];
 const DAY = 24 * 60 * 60 * 1000;
 const AS_OF = Date.parse('2026-12-04T00:00:00+08:00');
 const SAVED_KEY = 'global-opportunity-library-saved-v1';
@@ -64,6 +70,7 @@ const FUNDED_RE = /奖学金|津贴|资助|奖金|付薪|工资|旅费|机票|�
 const FULL_RE = /全额|全奖|往返.*机票|机票.*食宿|月津贴|生活津贴|工资|免费独立公寓|提供校外住宿/;
 const FEE_RE = /€|£|¥|CHF|KRW|US\$|HK\$|收费|付费|VAT|项目费金额/;
 const HUMANITIES_RE = /人文社科|哲学|公共政策|社会影响|民主|新闻|艺术|写作|文化|和平|领导力|全球治理|国际组织|非营利|公共人文|青年论坛|志愿服务|住房与城市/;
+const UN_RE = /联合国|United Nations|UNDP|UNHCR|OHCHR|UNOG|Joint Inspection Unit|\bJIU\b/;
 
 const els = {
   cards: document.querySelector('#cards'),
@@ -77,6 +84,7 @@ const els = {
   sort: document.querySelector('#sort'),
   external: document.querySelector('#external'),
   humanities: document.querySelector('#humanities'),
+  unOnly: document.querySelector('#unOnly'),
   savedOnly: document.querySelector('#savedOnly'),
   count: document.querySelector('#resultCount'),
   activeFilters: document.querySelector('#activeFilters'),
@@ -128,6 +136,10 @@ const REGION_LABELS = {
 
 function isHumanities(record) {
   return HUMANITIES_RE.test([record.name, record.category, record.audience, ...record.tags].join(' '));
+}
+
+function isUN(record) {
+  return UN_RE.test([record.name, record.host, record.audience, ...record.tags].join(' '));
 }
 
 function sourceOf(record) {
@@ -226,7 +238,7 @@ function card(record) {
 function activeFilterCount() {
   return [
     els.search.value.trim(), els.category.value, els.region.value, els.deadlineWindow.value,
-    els.funding.value, els.status.value, els.external.checked, els.humanities.checked, els.savedOnly.checked
+    els.funding.value, els.status.value, els.external.checked, els.humanities.checked, els.unOnly.checked, els.savedOnly.checked
   ].filter(Boolean).length;
 }
 
@@ -235,6 +247,7 @@ function syncQuickButtons() {
   document.querySelector('[data-quick="humanities"]').classList.toggle('active', els.humanities.checked);
   document.querySelector('[data-quick="eastasia"]').classList.toggle('active', els.region.value === 'japan-korea');
   document.querySelector('[data-quick="deadline30"]').classList.toggle('active', els.deadlineWindow.value === '30');
+  document.querySelector('[data-quick="un"]').classList.toggle('active', els.unOnly.checked);
 }
 
 function render() {
@@ -257,6 +270,7 @@ function render() {
       && (!els.status.value || record.status === els.status.value)
       && (!els.external.checked || record.external)
       && (!els.humanities.checked || isHumanities(record))
+      && (!els.unOnly.checked || isUN(record))
       && (!els.savedOnly.checked || saved.has(record.url));
   });
 
@@ -303,6 +317,7 @@ document.querySelector('#reset').addEventListener('click', () => {
   els.sort.value = 'deadline';
   els.external.checked = false;
   els.humanities.checked = false;
+  els.unOnly.checked = false;
   els.savedOnly.checked = false;
   render();
 });
@@ -315,6 +330,7 @@ document.querySelector('.quick-filters').addEventListener('click', event => {
   if (key === 'humanities') els.humanities.checked = !els.humanities.checked;
   if (key === 'eastasia') els.region.value = els.region.value === 'japan-korea' ? '' : 'japan-korea';
   if (key === 'deadline30') els.deadlineWindow.value = els.deadlineWindow.value === '30' ? '' : '30';
+  if (key === 'un') els.unOnly.checked = !els.unOnly.checked;
   render();
 });
 
@@ -339,6 +355,12 @@ els.cards.addEventListener('click', event => {
 
 document.querySelector('#savedJump').addEventListener('click', () => {
   els.savedOnly.checked = true;
+  document.querySelector('#explore').scrollIntoView({behavior: 'smooth'});
+  render();
+});
+
+document.querySelector('#showUN').addEventListener('click', () => {
+  els.unOnly.checked = true;
   document.querySelector('#explore').scrollIntoView({behavior: 'smooth'});
   render();
 });
