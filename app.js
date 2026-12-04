@@ -166,14 +166,14 @@ categories.forEach(category => {
   els.category.append(option);
 });
 
-const currentOpportunities = opportunities.filter(record => parseDeadline(record) >= AS_OF);
+const currentOpportunities = opportunities.filter(record => parseDeadline(record) >= Date.now());
 const expiredCount = opportunities.length - currentOpportunities.length;
 
 document.querySelector('#heroTotal').textContent = currentOpportunities.length;
 document.querySelector('#openCount').textContent = currentOpportunities.filter(item => item.status !== '待核实').length;
 document.querySelector('#urgentCount').textContent = currentOpportunities.filter(item => {
   const date = parseDeadline(item);
-  return date >= AS_OF && date <= AS_OF + 7 * DAY;
+  return date >= Date.now() && date <= Date.now() + 7 * DAY;
 }).length;
 document.querySelector('#fundedCount').textContent = currentOpportunities.filter(item => FUNDED_RE.test(item.funding)).length;
 document.querySelector('#verifyCount').textContent = currentOpportunities.filter(item => item.status === '待核实').length;
