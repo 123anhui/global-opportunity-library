@@ -79,7 +79,7 @@ const opportunities=[
 {name:'University of Pécs International Human Rights Law Summer School 2027',category:'驻留／访学',host:'University of Pécs',place:'匈牙利佩奇',audience:'全球在读法学生可申请；建议具备国际法基础，英语至少B2；可用英语授课学历替代标准化英语成绩，中国大陆学生未被排除',deadline:'2027-04-01',timezone:'官网未注明具体时刻，建议提前24小时提交',dates:'2027-07-04 至 2027-07-17，6 ECTS',fee:'€1,450，含教学、双人宿舍、教学日午餐、部分晚餐、城市参访及文化活动；€100申请费不可退但计入总费用',funding:'官网未公布通用奖学金；属于付费项目',status:'开放',external:true,tags:['匈牙利','国际人权法','法学','暑校','住宿已含','中国大陆可申请'],discovered:'2026-12-07',verified:'2026-12-07',url:'https://summerschool.pte.hu/programs/international-human-rights-law-summer-school'},
 {name:'University of Pécs African Migrations Today Summer School 2027',category:'驻留／访学',host:'University of Pécs Africa Research Centre',place:'匈牙利佩奇',audience:'全球本科生、研究生及博士生均可申请；关注非洲研究、迁移、历史、国际关系、文化或人类安全；英语至少B2，中国大陆学生未被排除',deadline:'2027-04-01',timezone:'官网未注明具体时刻，建议提前24小时提交',dates:'2027-07-04 至 2027-07-17，6 ECTS',fee:'官网顶部列€1,050，费用说明处另写总额€1,100，存在€50差异；含教学、住宿、教学日午餐、四次晚餐及社会活动，付款前须向项目方确认',funding:'官网未公布通用奖学金；属于付费项目',status:'开放',external:true,tags:['匈牙利','非洲研究','迁移研究','历史','国际关系','人文社科','低学历门槛'],discovered:'2026-12-07',verified:'2026-12-07',url:'https://summerschool.pte.hu/programs/african-migrations-today-focus-central-and-eastern-europe'}];
 const DAY = 24 * 60 * 60 * 1000;
-const AS_OF = Date.parse('2026-12-07T00:00:00+08:00');
+const AS_OF = Date.parse('2026-12-08T00:00:00+08:00');
 const SAVED_KEY = 'global-opportunity-library-saved-v1';
 const FUNDED_RE = /奖学金|津贴|资助|奖金|付薪|工资|旅费|机票|住宿|保险|减免|报销/;
 const FULL_RE = /全额|全奖|往返.*机票|机票.*食宿|月津贴|生活津贴|工资|免费独立公寓|提供校外住宿/;
